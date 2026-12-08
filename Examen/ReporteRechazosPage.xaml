@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Examen.ReporteRechazosPage"
+             Title="Reporte de Rechazos">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="16" RowSpacing="10">
+        <VerticalStackLayout Grid.Row="0" Spacing="8">
+            <Label
+                Text="REPORTE DE RECHAZOS"
+                FontSize="20"
+                FontAttributes="Bold"
+                HorizontalOptions="Center" />
+
+            <Border Padding="12" StrokeShape="RoundRectangle 8">
+                <VerticalStackLayout Spacing="4">
+                    <Label x:Name="TotalRechazosLabel" Text="Bonches rechazados: 0" FontAttributes="Bold" />
+                    <Label x:Name="TotalTallosRechazadosLabel" Text="Total tallos rechazados: 0" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Entry
+                x:Name="FiltroEntry"
+                Placeholder="Filtrar por causa, variedad, caja o cosechador..."
+                TextChanged="FiltroEntry_TextChanged" />
+        </VerticalStackLayout>
+
+        <CollectionView
+            Grid.Row="1"
+            x:Name="RechazosCollectionView"
+            SelectionMode="Single"
+            SelectionChanged="RechazosCollectionView_SelectionChanged">
+            <CollectionView.EmptyView>
+                <Label
+                    Text="No existen bonches rechazados registrados."
+                    TextColor="Gray"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Padding="12" Margin="0,4" StrokeShape="RoundRectangle 8">
+                        <VerticalStackLayout Spacing="3">
+                            <Label Text="{Binding CausaRechazo, StringFormat='Causa: {0}'}" FontAttributes="Bold" TextColor="IndianRed" />
+                            <Label Text="{Binding VariedadNombre, StringFormat='Variedad: {0}'}" FontAttributes="Bold" />
+                            <Label Text="{Binding DetalleResumen}" FontSize="12" />
+                            <Label Text="{Binding CajaCodigo, StringFormat='Caja: {0}'}" FontSize="12" TextColor="Gray" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="2" x:Name="cmdVolver" Text="Volver a Lista de Cajas" Clicked="cmdVolver_Clicked" />
+    </Grid>
+</ContentPage>

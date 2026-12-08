@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Examen.DetalleCajaPage"
+             Title="Detalle de Caja">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="10">
+            <Label
+                x:Name="TituloLabel"
+                Text="DETALLE DE CAJA"
+                FontSize="20"
+                FontAttributes="Bold"
+                HorizontalOptions="Center" />
+
+            <Label x:Name="EstadoBadgeLabel" FontAttributes="Bold" HorizontalOptions="Center" />
+            <Label x:Name="FechaCierreLabel" FontSize="12" TextColor="Gray" IsVisible="False" HorizontalOptions="Center" />
+            <Label x:Name="MotivoReaperturaLabel" FontSize="12" TextColor="DarkOrange" IsVisible="False" HorizontalOptions="Center" />
+
+            <!-- Totales en tiempo real -->
+            <Border Padding="12" StrokeShape="RoundRectangle 8">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="RESUMEN EN TIEMPO REAL" FontAttributes="Bold" FontSize="13" />
+                    <Label x:Name="BonchesResumenLabel" Text="Bonches válidos: 0 / 4 | Rechazados: 0" />
+                    <Label x:Name="TotalTallosLabel" Text="Total de tallos: 0" />
+                    <Label x:Name="VariedadesDistintasLabel" Text="Variedades distintas: 0" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Cliente" />
+            <Entry x:Name="ClienteEntry" Placeholder="Ingrese el nombre del cliente" />
+
+            <Label Text="Tipo de Caja (QB = máx 4 | HB = máx 8)" />
+            <Picker
+                x:Name="TipoCajaPicker"
+                Title="Seleccione tipo de caja"
+                SelectedIndexChanged="TipoCajaPicker_SelectedIndexChanged">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>QB</x:String>
+                        <x:String>HB</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <Label Text="Código de Etiqueta" />
+            <Entry x:Name="CodigoEtiquetaEntry" Placeholder="Ej. CAJ-001" />
+
+            <Button x:Name="cmdGuardarCaja" Text="Guardar Caja" Clicked="cmdGuardarCaja_Clicked" />
+            <Button x:Name="cmdCerrarCaja" Text="Cerrar Caja" Clicked="cmdCerrarCaja_Clicked" />
+            <Button x:Name="cmdReabrirCaja" Text="Reabrir Caja (con motivo)" Clicked="cmdReabrirCaja_Clicked" IsVisible="False" />
+            <Button x:Name="cmdEliminarCaja" Text="Eliminar Caja" Clicked="cmdEliminarCaja_Clicked" />
+
+            <Label Text="Bonches de la caja" FontAttributes="Bold" FontSize="16" Margin="0,10,0,0" />
+
+            <Button x:Name="cmdAgregarBonche" Text="Agregar Bonche" Clicked="cmdAgregarBonche_Clicked" />
+
+            <CollectionView
+                x:Name="BonchesCollectionView"
+                SelectionMode="Single"
+                SelectionChanged="BonchesCollectionView_SelectionChanged">
+                <CollectionView.EmptyView>
+                    <Label Text="Esta caja aún no tiene bonches." TextColor="Gray" HorizontalOptions="Center" Padding="10" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="10" Margin="0,4" StrokeShape="RoundRectangle 8">
+                            <VerticalStackLayout Spacing="3">
+                                <Label Text="{Binding VariedadNombre}" FontAttributes="Bold" FontSize="15" />
+                                <Label Text="{Binding DetalleResumen}" FontSize="12" />
+                                <Label Text="{Binding EstadoTexto}" FontSize="12" FontAttributes="Bold" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button x:Name="cmdVolver" Text="Volver a Lista de Cajas" Clicked="cmdVolver_Clicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Examen.ListaCajasPage"
+             Title="Lista de Cajas">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Padding="16" RowSpacing="10">
+        <VerticalStackLayout Grid.Row="0" Spacing="8">
+            <Label
+                Text="POSTCOSECHA - CAJAS DE EXPORTACIÓN"
+                FontSize="20"
+                FontAttributes="Bold"
+                HorizontalOptions="Center" />
+
+            <Entry
+                x:Name="BusquedaEntry"
+                Placeholder="Buscar por cliente o código de etiqueta..."
+                TextChanged="Filtro_Changed" />
+
+            <Picker
+                x:Name="EstadoPicker"
+                Title="Filtrar por estado"
+                SelectedIndexChanged="Filtro_Changed">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Todas</x:String>
+                        <x:String>Armando</x:String>
+                        <x:String>Cerrada</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+        </VerticalStackLayout>
+
+        <HorizontalStackLayout Grid.Row="1" Spacing="8" HorizontalOptions="Center">
+            <Button x:Name="cmdNuevaCaja" Text="Nueva Caja" Clicked="cmdNuevaCaja_Clicked" />
+            <Button x:Name="cmdReporteRechazos" Text="Rechazos" Clicked="cmdReporteRechazos_Clicked" />
+            <Button x:Name="cmdVariedades" Text="Variedades" Clicked="cmdVariedades_Clicked" />
+        </HorizontalStackLayout>
+
+        <CollectionView
+            Grid.Row="2"
+            x:Name="CajasCollectionView"
+            SelectionMode="Single"
+            SelectionChanged="CajasCollectionView_SelectionChanged">
+            <CollectionView.EmptyView>
+                <Label
+                    Text="No hay cajas registradas. Pulse 'Nueva Caja' para comenzar."
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    TextColor="Gray" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Padding="12" Margin="0,4" StrokeShape="RoundRectangle 8">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding ResumenLista}" FontAttributes="Bold" FontSize="15" />
+                            <Label Text="{Binding FechaCierre, StringFormat='Cierre: {0}'}" FontSize="12" TextColor="Gray" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Label
+            Grid.Row="3"
+            x:Name="ResumenCajasLabel"
+            FontSize="12"
+            TextColor="Gray"
+            HorizontalOptions="Center" />
+    </Grid>
+</ContentPage>

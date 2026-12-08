@@ -1,0 +1,11 @@
+<Shell
+    x:Class="Examen.AppShell"
+    xmlns:local="clr-namespace:Examen"
+    Title="Examen">
+
+    <ShellContent
+        Title="Cajas"
+        ContentTemplate="{DataTemplate local:ListaCajasPage}"
+        Route="ListaCajasPage" />
+
+</Shell>

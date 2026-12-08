@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Examen.VariedadesPage"
+             Title="Catálogo de Variedades">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="10">
+            <Label
+                Text="CATÁLOGO DE VARIEDADES"
+                FontSize="20"
+                FontAttributes="Bold"
+                HorizontalOptions="Center" />
+
+            <Label Text="Nombre" />
+            <Entry x:Name="NombreEntry" Placeholder="Ej. Freedom" />
+
+            <Label Text="Color" />
+            <Entry x:Name="ColorEntry" Placeholder="Ej. Rojo" />
+
+            <Label Text="Longitud Mínima (cm)" />
+            <Entry x:Name="MinEntry" Placeholder="Ej. 40" Keyboard="Numeric" />
+
+            <Label Text="Longitud Máxima (cm)" />
+            <Entry x:Name="MaxEntry" Placeholder="Ej. 80" Keyboard="Numeric" />
+
+            <Button x:Name="cmdGuardar" Text="Guardar Variedad" Clicked="cmdGuardar_Clicked" />
+            <Button x:Name="cmdLimpiar" Text="Limpiar / Nueva" Clicked="cmdLimpiar_Clicked" />
+
+            <Label Text="Variedades registradas (toque para editar)" FontAttributes="Bold" Margin="0,8,0,0" />
+
+            <CollectionView
+                x:Name="VariedadesCollectionView"
+                SelectionMode="Single"
+                SelectionChanged="VariedadesCollectionView_SelectionChanged">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="10" Margin="0,4" StrokeShape="RoundRectangle 8">
+                            <Label Text="{Binding DescripcionCompleta}" FontAttributes="Bold" />
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button x:Name="cmdVolver" Text="Volver a Lista de Cajas" Clicked="cmdVolver_Clicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

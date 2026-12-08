@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Examen.BonchePage"
+             Title="Bonche">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Label
+                x:Name="TituloLabel"
+                Text="REGISTRO DE BONCHE"
+                FontSize="20"
+                FontAttributes="Bold"
+                HorizontalOptions="Center" />
+
+            <Label x:Name="CajaInfoLabel" FontSize="13" TextColor="Gray" HorizontalOptions="Center" />
+            <Label x:Name="BloqueoLabel" TextColor="IndianRed" FontAttributes="Bold" IsVisible="False" HorizontalOptions="Center" />
+
+            <Label Text="Variedad" />
+            <Picker
+                x:Name="VariedadPicker"
+                Title="Seleccione una variedad"
+                ItemDisplayBinding="{Binding DescripcionCompleta}"
+                SelectedIndexChanged="VariedadPicker_SelectedIndexChanged" />
+            <Label x:Name="RangoLongitudLabel" FontSize="12" TextColor="Gray" />
+
+            <Label Text="Bloque" />
+            <Entry x:Name="BloqueEntry" Placeholder="Ej. Bloque A-12" />
+
+            <Label Text="Cosechador" />
+            <Entry x:Name="CosechadorEntry" Placeholder="Nombre del cosechador" />
+
+            <Label Text="Longitud (cm)" />
+            <Entry
+                x:Name="LongitudEntry"
+                Placeholder="Ingrese longitud en cm"
+                Keyboard="Numeric"
+                TextChanged="LongitudEntry_TextChanged" />
+
+            <Label Text="Tallos (automático: 25, o 20 si ≥ 80 cm)" />
+            <Label x:Name="TallosLabel" Text="25 tallos" FontAttributes="Bold" FontSize="16" />
+
+            <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                <Label Text="¿Bonche rechazado?" VerticalOptions="Center" />
+                <Switch x:Name="RechazadoSwitch" Toggled="RechazadoSwitch_Toggled" />
+            </HorizontalStackLayout>
+
+            <Label x:Name="CausaRechazoTitle" Text="Causa de rechazo (obligatoria si es rechazado)" IsVisible="False" />
+            <Entry
+                x:Name="CausaRechazoEntry"
+                Placeholder="Ej. Botrytis, tallo partido, fuera de calidad"
+                IsVisible="False" />
+
+            <Button x:Name="cmdGuardar" Text="Guardar Bonche" Clicked="cmdGuardar_Clicked" />
+            <Button x:Name="cmdEliminar" Text="Eliminar Bonche" Clicked="cmdEliminar_Clicked" IsVisible="False" />
+            <Button x:Name="cmdVolver" Text="Volver a la Caja" Clicked="cmdVolver_Clicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
